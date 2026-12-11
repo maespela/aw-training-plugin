@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+# project outputs, if someone builds inside this folder by mistake
+out/
+snaps/
+audio/
+comp_*/

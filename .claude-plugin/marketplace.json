@@ -1,0 +1,17 @@
+{
+  "name": "america-west-tools",
+  "owner": {
+    "name": "America West"
+  },
+  "metadata": {
+    "description": "Claude Code plugins for America West teams."
+  },
+  "plugins": [
+    {
+      "name": "aw-training",
+      "source": "./plugins/aw-training",
+      "description": "Make narrated America West training videos from an approved script: house design direction, character motion, and the HyperFrames and ffmpeg pipeline.",
+      "version": "1.0.0"
+    }
+  ]
+}

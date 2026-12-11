@@ -1,0 +1,15 @@
+{
+  "name": "aw-training",
+  "version": "1.0.0",
+  "description": "Make narrated America West training videos from an approved script: house design direction, character motion, and the HyperFrames and ffmpeg pipeline.",
+  "author": {
+    "name": "Marco Espela"
+  },
+  "keywords": [
+    "training",
+    "video",
+    "motion",
+    "hyperframes",
+    "ffmpeg"
+  ]
+}
