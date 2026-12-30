@@ -76,3 +76,4 @@ Keep each `out/vN_raw.mp4`. As long as the timing hasn't changed, it lets you re
 - [ ] `edgecheck.py` reports 0 clipped clips, and every word difference from `diff_laura.py` has been reviewed
 - [ ] `.en.vtt` and `.en.srt` beside the MP4 with the same base name
 - [ ] A contact sheet has been looked at for every scene
+- [ ] Story style: `textcheck.py` hits have each been looked at, and `motioncheck.py` shows no still stretch over 2 s outside title, end and reference cards

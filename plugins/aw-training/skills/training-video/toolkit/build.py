@@ -3,6 +3,7 @@ from kit import *
 from script_units import est, GAP
 V = importlib.import_module("videos." + sys.argv[1]); SCENES = V.SCENES; VID = V.VID
 import course_config as CFG
+STORY = getattr(CFG, "STYLE", "story") == "story"   # "story": acted scenes (motion.py). "classic": the original header, pills and dot-grid stage
 COURSE = CFG.COURSE_CRUMB
 # ---------- cue timing (estimated now; replaced by real clip lengths when audio exists) ----------
 from cuts import CUTS, HOLDS, is_cut
@@ -88,18 +89,26 @@ def title_card(id, kicker, title_html, sub, sub2):
             f'<div class="tc-bar" style="top:{560 if title_html.count("<br>")<2 else 650}px"></div>'
             f'<div class="tc-sub" style="top:{590 if title_html.count("<br>")<2 else 680}px">{sub}</div><div class="tc-sub2" style="top:{638 if title_html.count("<br>")<2 else 728}px">{sub2}</div></div></div>')
 
+if STORY:   # motion.py writes into this file's lists, and its helpers become available to the scene files
+    import motion
+    css.extend(motion.css); motion.css, motion.html, motion.js = css, html, js
+    globals().update({n_: v_ for n_, v_ in vars(motion).items() if not n_.startswith("__") and n_ not in ("css", "html", "js", "C", "T", "L", "V")})
+
 # Title card
-if "title" in win:
+if "title" in win and STORY: MODULE_CARD("title", CFG.TITLE_KICKER, CFG.TITLE_HTML, CFG.TITLE_SUB, *win["title"])
+elif "title" in win:
     html.append(title_card("title",CFG.TITLE_KICKER,CFG.TITLE_HTML,CFG.TITLE_SUB,CFG.REGION))
     a, b = win["title"]; tl(f'tl.to("#title",{{opacity:1,duration:.01}},0);'); fadein("#title .tc-panel", 0.0, 0.9, 0)
     fadeout("#title", b - 0.6, 0.6)
 
 # Module card
-html.append(title_card("card",V.KICK,V.MODTITLE,CFG.COURSE_FULL,CFG.REGION))
 a, b = win["card"]
-if a == 0: tl(f'tl.to("#card",{{opacity:1,duration:.01}},0);'); fadein("#card .tc-panel", 0.0, 0.9, 0)
+if STORY: MODULE_CARD("card", V.KICK, V.MODTITLE, CFG.COURSE_FULL, a, b)
+else: html.append(title_card("card",V.KICK,V.MODTITLE,CFG.COURSE_FULL,CFG.REGION))
+if STORY: pass
+elif a == 0: tl(f'tl.to("#card",{{opacity:1,duration:.01}},0);'); fadein("#card .tc-panel", 0.0, 0.9, 0)
 else: show("#card", a, 0.6)
-fadeout("#card", b - 0.5)
+if not STORY: fadeout("#card", b - 0.5)
 
 for _f in V.CODE: exec(open(_f).read())
 
@@ -123,6 +132,7 @@ for key, title, ss in SCENES:
 hdr += "</div>"
 built = list(crumbs)
 for key in built:
+    if STORY: break          # story scenes carry their own kicker and logo
     a, b = win[key]; show("#hdr", a, 0.4); fadeout("#hdr", b - 0.5, 0.4)
 # ---------- active scene changes: content frames slide in from the right and out to the left ----------
 _lay = set(re.findall(r'<div id="([^"]+)" class="layer"', "".join(html))) - {"title", "card", "end"}
@@ -146,6 +156,7 @@ for _ln in js:
     _t = float(_m.group(1)); _times.add(round(_t, 2))
     _r = re.match(r'tl\.fromTo\("(#[\w-]+)",\{(?:opacity:0|scale:0)', _ln)
     if _r and _r.group(1)[1:] not in _lay: _reveal.append((_t, _r.group(1)))
+if STORY: _reveal = []   # story scenes never rely on automatic pulses
 _reveal.sort(); _times = sorted(_times); _beats = 0
 for _a, _b in zip(_times, _times[1:]):
     if _b - _a <= 6.0 or not any(a_ <= _a < b_ for a_, b_ in _cw): continue

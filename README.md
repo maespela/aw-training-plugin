@@ -9,6 +9,12 @@ A plugin marketplace with one plugin, **aw-training**, the workflow used to buil
 
 You can also just describe the job ("make the lesson videos for this script") and Claude will pick the skill.
 
+## What's new in 1.1
+
+**Story style** is now the default look. Characters walk, talk and react, so each point is acted out instead of listed, and text has one fixed place instead of floating in labels. Set `STYLE = "classic"` in `course_config.py` to keep the first look.
+
+Already installed? Run `/plugin marketplace update america-west-tools`, then `/plugin update aw-training@america-west-tools`, and restart Claude Code.
+
 ## Install
 
 1. In Claude Code, add the marketplace, then install the plugin:
@@ -31,8 +37,9 @@ You can also just describe the job ("make the lesson videos for this script") an
 plugins/aw-training/skills/
   training-video/
     SKILL.md                     the workflow and the rules
-    references/                  design direction, characters and motion, HyperFrames and ffmpeg
+    references/                  story style, design direction, characters and motion, HyperFrames and ffmpeg
     toolkit/                     the engine, copied into each new project
-    examples/mandated-reporter/  Video 1 and 2 scene code
+    examples/story-style/        the current look, with made-up content
+    examples/mandated-reporter/  Video 1 and 2 scene code (classic look)
   video-style/SKILL.md           points any video at the same style and parts
 ```

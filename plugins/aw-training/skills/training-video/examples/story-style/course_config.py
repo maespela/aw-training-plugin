@@ -1,0 +1,10 @@
+MASTER_SCRIPT = "script/Master_Script.md"
+COURSE_CRUMB = "STYLE SAMPLE"
+TITLE_KICKER = "AMERICA WEST TRAINING"
+TITLE_HTML = "Story Style<br>Sample"
+TITLE_SUB = "Made-up content that shows each layout"
+COURSE_FULL = "Story style sample"
+REGION = "Sample only, not for training use"
+STYLE = "story"
+WPM = 160
+GAP = 0.24

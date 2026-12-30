@@ -1,6 +1,8 @@
 # America West video design direction
 
-This is the look of the HIPAA and Mandated Reporter courses. It is rebuilt from the approved HIPAA brief, and every value below is in `toolkit/kit.py` and `toolkit/build.py`. Use these values exactly. A new course should look like part of the same series.
+> **Feel, palette, type and tone apply to every video.** The canvas, fixed pieces, content frames (pills, reference cards, dialog panels) and composition sections describe the first look, `STYLE = "classic"`. For new videos, use `story-style.md` for layout and motion.
+
+This is the first look of the HIPAA and Mandated Reporter courses. It is rebuilt from the approved HIPAA brief, and every value below is in `toolkit/kit.py` and `toolkit/build.py`. Use these values exactly. A new course should look like part of the same series.
 
 ## Feel
 

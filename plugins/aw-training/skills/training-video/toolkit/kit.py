@@ -100,7 +100,7 @@ def building(id, x, y, w=420, label="PACE", kind="clinic"):
             f'<rect x="164" y="{h-112}" width="92" height="112" fill="{NAVYD}"/><path d="M210 {h-112} V{h}" stroke="{GREY}" stroke-width="3"/>'
             f'<rect x="{210-sw/2}" y="{h-170}" width="{sw}" height="48" rx="10" fill="#fff" {O}/>'
             f'<text x="210" y="{h-137}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="28" fill="{INK}" letter-spacing="1">{label}</text>{extra}')
-    return _svg(id, w, h*s, f"0 -70 420 {h+70}", body, x, y - 70*s)
+    return _svg(id, w, (h+70)*s, f"0 -70 420 {h+70}", body, x, y - 70*s)   # full height, so the base sits on the floor line
 
 def desk(id, x, y, w=520):
     s = w/520

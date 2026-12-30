@@ -1,5 +1,7 @@
 # Characters and motion
 
+> The cue helpers, props and timing rules apply to every video. For new videos, use the jointed characters, entrances and camera in `story-style.md` instead of the figures, `F(...)` entrances and frame changes below, which belong to `STYLE = "classic"`.
+
 Every movement is timed to the narration: an element appears when Laura says the word it stands for. The cue helpers make that easy:
 
 - `C(k, i)` is the time sentence `i` of scene `k` starts.
